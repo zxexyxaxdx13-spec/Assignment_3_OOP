@@ -34,7 +34,7 @@ int main() {
                 << "   FCAI Board Games Menu\n"
                 << "==============================\n"
                 << "1. Classic X-O (3x3)\n"
-                << "2. Classic X-O (3x3) my\n"
+                << "2. Infinity Tic-Tac-Toe\n"
                 << "3. Memory Tic-Tac-Toe (3x3)\n"
 
                 << "0. Exit\n"
