@@ -11,7 +11,6 @@
 #include <utility>
 #include <vector>
 
-
 namespace bgf {
 
     template <typename T> class Board;
