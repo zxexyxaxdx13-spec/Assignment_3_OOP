@@ -1,10 +1,10 @@
-#include "../includes/BoardGame_Framework.h"
-#include "../XO_Game.h"
+#include "../include/BoardGame_Framework.h"
+#include "../include/XO_Game.h"
 #include <iostream>
 
-#include "Infinity_Tic_Tac_Toe.h"
+#include "../include/Infinity_Tic_Tac_Toe.h"
 
-#include "../includes/Memory_Tic_Tac_Toe.h"
+#include "../include/Memory_Tic_Tac_Toe.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();

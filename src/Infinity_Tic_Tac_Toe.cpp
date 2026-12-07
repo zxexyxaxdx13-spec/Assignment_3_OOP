@@ -1,4 +1,4 @@
-#include "../includes/Infinity_Tic_Tac_Toe.h"
+#include "../include/Infinity_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
