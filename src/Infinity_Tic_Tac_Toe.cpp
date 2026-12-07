@@ -1,4 +1,4 @@
-#include "../includes/Infinity_Tic_Tac_Toe.h"
+#include "../include/Infinity_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
@@ -72,6 +72,7 @@ std::unique_ptr<bgf::Board<char>> InfinityBoard::clone() const {
 
 std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
+    moves.reserve(9 - (n_moves>=6?6:n_moves));
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == BLANK) {
@@ -98,7 +99,6 @@ int InfinityMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool 
 
     if (sim_board.is_win(self_probe)) return 10 - depth;
     if (sim_board.is_win(opp_probe)) return depth - 10;
-    if (sim_board.is_draw(self_probe)) return 0;
 
     if (is_maximizing) {
         int best_score = std::numeric_limits<int>::min();
