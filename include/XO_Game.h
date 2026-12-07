@@ -1,21 +1,18 @@
 #pragma once
-
-#include "BoardGame_Framework.h" // Your bgf header
+ 
+#include "BoardGame_Framework.h"
 #include <array>
 #include <memory>
 #include <optional>
 #include <string>
 #include <vector>
-#include <queue>
 
-class InfinityBoard : public bgf::Board<char> {
+class XOBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
-    static constexpr char REMOVED_X = 'x';
-    static constexpr char REMOVED_O = 'o';
-    std::queue<bgf::Move<char>> moves;
+
 public:
-    InfinityBoard();
+    XOBoard();
 
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;
@@ -26,20 +23,20 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class InfinityMinimaxPlayer : public bgf::Player<char> {
+class XOMinimaxPlayer : public bgf::Player<char> {
 private:
     char opponent_symbol() const;
     int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
 
 public:
-    InfinityMinimaxPlayer(std::string name, char symbol);
+    XOMinimaxPlayer(std::string name, char symbol);
 
     std::optional<bgf::Move<char>> choose_move() override;
 };
 
-class InfinityConsoleUI : public bgf::ConsoleUI<char> {
+class XOConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    InfinityConsoleUI();
+    XOConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
