@@ -4,7 +4,7 @@
 #include <string>
 
 // Unchanged framework and game files
-#include "../includes/BoardGame_Framework.h"
+#include "BoardGame_Framework.h"
 #include "XO_Game.h"
 
 // UI Handles

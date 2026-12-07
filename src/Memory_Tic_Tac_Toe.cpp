@@ -1,4 +1,4 @@
-#include "../include/Memory_Tic_Tac_Toe.h"
+#include "Memory_Tic_Tac_Toe.h"
 
 
 Memory_Tix_Tac_ToeBoard::Memory_Tix_Tac_ToeBoard() : bgf::Board<char>(3, 3, BLANK) {

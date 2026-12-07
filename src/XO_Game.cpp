@@ -1,4 +1,4 @@
-#include "../include/XO_Game.h"
+#include "XO_Game.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
