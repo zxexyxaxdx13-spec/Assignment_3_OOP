@@ -1,10 +1,10 @@
-#include "../includes/BoardGame_Framework.h"
-#include "../XO_Game.h"
+#include "BoardGame_Framework.h"
+#include "XO_Game.h"
 #include <iostream>
-
+#include <limits>
+#include <memory>
 #include "Infinity_Tic_Tac_Toe.h"
-
-#include "../includes/Memory_Tic_Tac_Toe.h"
+#include "Memory_Tic_Tac_Toe.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -14,6 +14,7 @@ void play_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
 void play_Infinity() {
     auto ui =std::make_shared<InfinityConsoleUI>();
     auto board = std::make_shared<InfinityBoard>();
