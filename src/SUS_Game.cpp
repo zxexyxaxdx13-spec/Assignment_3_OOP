@@ -31,7 +31,7 @@ int after = count_total_sus() ;
 
 int points = after - before ;
 if (sym == 'S') score_s += points ;
-else if (sym == 'U') score_u += points ;
+else if (sym == 'U') score_u += points ; 
 
 return true ;
 }
