@@ -11,4 +11,6 @@ add_executable(Assignment_3_project src/main.cpp
         src/Infinity_Tic_Tac_Toe.cpp
         src/Infinity_Tic_Tac_Toe.h
         src/Misere_Tic_Tac_Toe.cpp
-        src/Misere_Tic_Tac_Toe.h)
+        src/Misere_Tic_Tac_Toe.h
+        src/SUS_Game.cpp
+        src/SUS_Game.h)

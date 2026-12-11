@@ -5,7 +5,7 @@ ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
 
 ID1:           20250252
 NAME1:         Zeyad Amr Mohamed
-GAMES:        
+GAMES:         #1 SUS Board
 
 ID2:           20250483
 NAME2:         Karim Tamer Samir

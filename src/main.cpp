@@ -6,6 +6,7 @@
 #include "Infinity_Tic_Tac_Toe.h"
 #include "Memory_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
+#include "SUS_Game.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -40,6 +41,14 @@ void play_misere_tic_tac_toe() {
     game.run();
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSboard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -49,6 +58,7 @@ int main() {
                 << "2. Infinity Tic-Tac-Toe\n"
                 << "3. Memory Tic-Tac-Toe (3x3)\n"
                 << "4. Misere Tic-Tac-Toe (3x3)\n"
+                << "5. SUS Game (3x3)\n"
 
                 << "0. Exit\n"
                 << "Choose a game: ";
@@ -74,6 +84,9 @@ int main() {
                 break;
             case 4:
                 play_misere_tic_tac_toe();
+                break;
+             case 5:
+                play_sus();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
