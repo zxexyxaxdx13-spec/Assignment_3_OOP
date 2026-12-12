@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include <queue>
+#include <unordered_set>
 
 class InfinityBoard : public bgf::Board<char> {
 private:
@@ -30,6 +31,9 @@ class InfinityMinimaxPlayer : public bgf::Player<char> {
 private:
     char opponent_symbol() const;
     int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+    int search(const bgf::Board<char>& board,int cur_depth,int cur_alpha,int cur_beta,bool maximizing,std::unordered_set<std::string>& visited_states,int max_depth)const;
+    void eval_line(char a, char b_cell, char c,int score)const;
+    int score_leaf(const bgf::Board<char>& b)const;
 
 public:
     InfinityMinimaxPlayer(std::string name, char symbol);
