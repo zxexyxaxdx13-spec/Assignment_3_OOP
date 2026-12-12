@@ -1,4 +1,4 @@
-#include "../include/Memory_Tic_Tac_Toe.h"
+#include "Memory_Tic_Tac_Toe.h"
 
 
 Memory_Tix_Tac_ToeBoard::Memory_Tix_Tac_ToeBoard() : bgf::Board<char>(3, 3, BLANK) {
@@ -51,7 +51,7 @@ bool Memory_Tix_Tac_ToeBoard::is_draw(const bgf::Player<char> &player) const {
 }
 
 std::unique_ptr<bgf::Board<char> > Memory_Tix_Tac_ToeBoard::clone() const {
-    return std::make_unique<Memory_Tix_Tac_ToeBoard>(*this);
+    return std::make_unique < Memory_Tix_Tac_ToeBoard > (*this);
 }
 
 std::vector<bgf::Move<char> > Memory_Tix_Tac_ToeBoard::get_valid_moves(char symbol) const {
@@ -159,7 +159,7 @@ std::array<std::shared_ptr<bgf::Player<char> >, 2> Memory_Tic_Tac_ToeConsoleUI::
             case bgf::PlayerType::RANDOM:
                 return std::make_shared<bgf::RandomPlayer<char> >(name, symbol);
             case bgf::PlayerType::AI:
-                return std::make_shared<Memory_Tic_Tac_ToeMinimaxPlayer>(name, symbol);
+                return std::make_shared < Memory_Tic_Tac_ToeMinimaxPlayer > (name, symbol);
             case bgf::PlayerType::HUMAN:
             default:
                 return std::make_shared<bgf::Player<char> >(name, symbol, bgf::PlayerType::HUMAN);
