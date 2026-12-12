@@ -8,6 +8,7 @@
 #include "Misere_Tic_Tac_Toe.h"
 #include "SUS_Game.h"
 #include "Pyramid_Tic_Tac_Toe.h"
+#include "Tic_tac_toe_4x4.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -58,6 +59,14 @@ void play_pyramid() {
     game.run();
 }
 
+void Play_4x4() {
+    auto ui = std::make_shared<T4ConsoleUI>();
+    auto board = std::make_shared<T4Board>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -70,6 +79,7 @@ int main() {
                 << "4. Misere Tic-Tac-Toe (3x3)\n"
                 << "5. SUS Game (3x3)\n"
                 << "6. Pyramid Infinity (3x5)\n"
+                << "7. 4 x 4 Tic-Tac-Toe (4x4)\n"
                 << "Choose a game: ";
 
         int choice;
@@ -94,11 +104,14 @@ int main() {
             case 4:
                 play_misere_tic_tac_toe();
                 break;
-             case 5:
+            case 5:
                 play_sus();
                 break;
-             case 6:
+            case 6:
                 play_pyramid();
+                break;
+            case 7:
+                Play_4x4();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
