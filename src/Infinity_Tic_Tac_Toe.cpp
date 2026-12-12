@@ -1,4 +1,4 @@
-#include "../include/Infinity_Tic_Tac_Toe.h"
+#include "Infinity_Tic_Tac_Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
@@ -93,7 +93,7 @@ InfinityMinimaxPlayer::InfinityMinimaxPlayer(std::string name, char symbol)
 char InfinityMinimaxPlayer::opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
 }
-void InfinityMinimaxPlayer::eval_line(char a, char b_cell, char c,int score)const {
+void InfinityMinimaxPlayer::eval_line(char a, char b_cell, char c,int& score)const {
     const char me = this->symbol;
     const char opp = opponent_symbol();
     int my_cnt = (a == me) + (b_cell == me) + (c == me);
@@ -190,15 +190,16 @@ int InfinityMinimaxPlayer::minimax(
     bgf::Board<char>& sim_board,
     int depth,
     bool is_maximizing) const {
-    const int max_depth = 6;
+     int n_moves = sim_board.get_n_moves();
+    const int max_depth = (n_moves%3 == 0?1:3);
     int alpha = std::numeric_limits<int>::min();
     int beta = std::numeric_limits<int>::max();
     std::unordered_set<std::string> visited_states;
-
     return search(sim_board, depth, alpha, beta, is_maximizing,visited_states,max_depth);
 }
 std::optional<bgf::Move<char>> InfinityMinimaxPlayer::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
+
     if (!board) return std::nullopt;
 
     std::vector<bgf::Move<char>> candidates = board->get_valid_moves(this->symbol);
