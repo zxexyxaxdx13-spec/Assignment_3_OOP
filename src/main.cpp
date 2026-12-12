@@ -7,6 +7,7 @@
 #include "Memory_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
 #include "SUS_Game.h"
+#include "Pyramid_Tic_Tac_Toe.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -49,18 +50,26 @@ void play_sus() {
     game.run();
 }
 
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
                 << "   FCAI Board Games Menu\n"
                 << "==============================\n"
+                << "0. Exit\n"
                 << "1. Classic X-O (3x3)\n"
                 << "2. Infinity Tic-Tac-Toe\n"
                 << "3. Memory Tic-Tac-Toe (3x3)\n"
                 << "4. Misere Tic-Tac-Toe (3x3)\n"
                 << "5. SUS Game (3x3)\n"
-
-                << "0. Exit\n"
+                << "6. Pyramid Infinity (3x5)\n"
                 << "Choose a game: ";
 
         int choice;
@@ -87,6 +96,9 @@ int main() {
                 break;
              case 5:
                 play_sus();
+                break;
+             case 6:
+                play_pyramid();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
