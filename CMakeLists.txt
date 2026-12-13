@@ -18,4 +18,10 @@ add_executable(Assignment_3_project src/main.cpp
         src/Tic_tac_toe_4x4.cpp
         src/Tic_tac_toe_4x4.h
         src/Diamond_Tic_Tac_Toe.cpp
-        src/Diamond_Tic_Tac_Toe.h)
+        src/Diamond_Tic_Tac_Toe.h
+        src/5x5_Tic-Tac-Toe.cpp
+        src/5x5_Tic-Tac-Toe.h
+        src/Word_Tic_Tac_Toe.cpp
+        src/Word_Tic_Tac_Toe.h
+        )
+        

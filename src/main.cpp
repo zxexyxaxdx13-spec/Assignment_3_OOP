@@ -11,7 +11,8 @@
 #include "SUS_Game.h"
 #include "Pyramid_Tic_Tac_Toe.h"
 #include "Tic_tac_toe_4x4.h"
-
+#include"5x5_Tic-Tac-Toe.h"
+#include"Word_Tic_Tac_Toe.h"
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -76,7 +77,23 @@ void Play_4x4() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void Play_5x5(){
+auto ui=std::make_shared<FivebyFiveUI>();
+auto board = std::make_shared<FivebyFiveBoard>();
+auto players=ui -> setup_players();
+bgf::GameEngine<char> game(board,players,ui);
+game.run();
 
+}
+void play_word_Tic_Tac_Toe(){
+auto ui=std::make_shared<WordUI>();
+auto board=std::make_shared<WordBoard>();
+auto players= ui->setup_players();
+bgf::GameEngine<char> game(board,players,ui);
+game.run();
+
+
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -91,6 +108,8 @@ int main() {
                 << "6. Pyramid Infinity (3x5)\n"
                 << "7. 4 x 4 Tic-Tac-Toe (4x4)\n"
                 << "8. Diamond Tic-Tac-Toe (7x7)\n"
+                << "9. 5 x 5 Tic-Tac-Toe (5x5)\n"
+                << "10. Word_Tic_Tac_Toe\n"
                 << "Choose a game: ";
 
         int choice;
@@ -127,6 +146,12 @@ int main() {
             case 8:
                 play_diamond_tic_tac_toe();
                 break;
+            case 9:
+                Play_5x5();
+                break;
+            case 10:
+               play_word_Tic_Tac_Toe();
+               break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
