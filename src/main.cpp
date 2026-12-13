@@ -3,6 +3,8 @@
 #include <iostream>
 #include <memory>
 #include <limits>
+
+#include "Diamond_Tic_Tac_Toe.h"
 #include "Infinity_Tic_Tac_Toe.h"
 #include "Memory_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
@@ -34,7 +36,15 @@ void play_memory_tic_tac_toe() {
 
 void play_misere_tic_tac_toe() {
     auto ui = std::make_shared<Misere_Tic_Tac_ToeConsoleUI>();
-    auto board = std::make_shared<Misere_Tic_Tac_Toe>();
+    auto board = std::make_shared<Misere_Tic_Tac_ToeBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_diamond_tic_tac_toe() {
+    auto ui = std::make_shared<Diamond_Tic_Tac_ToeConsoleUI>();
+    auto board = std::make_shared<Diamond_Tic_Tac_ToeBoard>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
@@ -48,8 +58,8 @@ int main() {
                 << "1. Classic X-O (3x3)\n"
                 << "2. Infinity Tic-Tac-Toe\n"
                 << "3. Memory Tic-Tac-Toe (3x3)\n"
-                << "4. Misere Tic-Tac-Toe (3x3)\n"
-
+                << "5. Misere Tic-Tac-Toe (3x3)\n"
+                << "6. Diamond Tic-Tac-Toe (7x7)\n"
                 << "0. Exit\n"
                 << "Choose a game: ";
 
@@ -72,8 +82,11 @@ int main() {
             case 3:
                 play_memory_tic_tac_toe();
                 break;
-            case 4:
+            case 5:
                 play_misere_tic_tac_toe();
+                break;
+            case 6:
+                play_diamond_tic_tac_toe();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";

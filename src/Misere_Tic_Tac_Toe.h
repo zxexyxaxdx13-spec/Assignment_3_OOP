@@ -7,12 +7,12 @@
 #include <string>
 #include <vector>
 
-class Misere_Tic_Tac_Toe : public bgf::Board<char> {
+class Misere_Tic_Tac_ToeBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
 public:
-    Misere_Tic_Tac_Toe();
+    Misere_Tic_Tac_ToeBoard();
 
     bool update_board(const bgf::Move<char> &move) override;
 
