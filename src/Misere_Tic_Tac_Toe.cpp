@@ -4,13 +4,13 @@
 #include <iostream>
 #include <limits>
 
-// ==================== XOBoard ====================
+// ==================== Misere_Tic_Tac_ToeBoard ====================
 
-Misere_Tic_Tac_Toe::Misere_Tic_Tac_Toe()
+Misere_Tic_Tac_ToeBoard::Misere_Tic_Tac_ToeBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
 
-bool Misere_Tic_Tac_Toe::update_board(const bgf::Move<char> &move) {
+bool Misere_Tic_Tac_ToeBoard::update_board(const bgf::Move<char> &move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -24,7 +24,7 @@ bool Misere_Tic_Tac_Toe::update_board(const bgf::Move<char> &move) {
     return true;
 }
 
-bool Misere_Tic_Tac_Toe::undo_move(const bgf::Move<char> &move) {
+bool Misere_Tic_Tac_ToeBoard::undo_move(const bgf::Move<char> &move) {
     int x = move.get_x();
     int y = move.get_y();
 
@@ -38,11 +38,11 @@ bool Misere_Tic_Tac_Toe::undo_move(const bgf::Move<char> &move) {
 }
 
 
-bool Misere_Tic_Tac_Toe::is_win(const bgf::Player<char> &player) const {
+bool Misere_Tic_Tac_ToeBoard::is_win(const bgf::Player<char> &player) const {
     return false;
 }
 
-bool Misere_Tic_Tac_Toe::is_lose(const bgf::Player<char> &player) const {
+bool Misere_Tic_Tac_ToeBoard::is_lose(const bgf::Player<char> &player) const {
     char s = player.get_symbol();
     for (int i = 0; i < 3; ++i) {
         if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||
@@ -55,15 +55,15 @@ bool Misere_Tic_Tac_Toe::is_lose(const bgf::Player<char> &player) const {
            (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool Misere_Tic_Tac_Toe::is_draw(const bgf::Player<char> &player) const {
-    return n_moves == 9 && !is_win(player);
+bool Misere_Tic_Tac_ToeBoard::is_draw(const bgf::Player<char> &player) const {
+    return n_moves == 9 && !is_lose(player);
 }
 
-std::unique_ptr<bgf::Board<char> > Misere_Tic_Tac_Toe::clone() const {
-    return std::make_unique<Misere_Tic_Tac_Toe>(*this);
+std::unique_ptr<bgf::Board<char> > Misere_Tic_Tac_ToeBoard::clone() const {
+    return std::make_unique<Misere_Tic_Tac_ToeBoard>(*this);
 }
 
-std::vector<bgf::Move<char> > Misere_Tic_Tac_Toe::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char> > Misere_Tic_Tac_ToeBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char> > moves;
     moves.reserve(9 - n_moves);
 

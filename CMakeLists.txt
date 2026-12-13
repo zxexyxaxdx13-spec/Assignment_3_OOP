@@ -12,4 +12,10 @@ add_executable(Assignment_3_project src/main.cpp
         src/Misere_Tic_Tac_Toe.cpp
         src/Misere_Tic_Tac_Toe.h
         src/SUS_Game.cpp
-        src/SUS_Game.h)
+        src/SUS_Game.h
+        src/Pyramid_Tic_Tac_Toe.cpp
+        src/Pyramid_Tic_Tac_Toe.h
+        src/Tic_tac_toe_4x4.cpp
+        src/Tic_tac_toe_4x4.h
+        src/Diamond_Tic_Tac_Toe.cpp
+        src/Diamond_Tic_Tac_Toe.h)

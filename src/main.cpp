@@ -3,6 +3,8 @@
 #include <iostream>
 #include <memory>
 #include <limits>
+
+#include "Diamond_Tic_Tac_Toe.h"
 #include "Infinity_Tic_Tac_Toe.h"
 #include "Memory_Tic_Tac_Toe.h"
 #include "Misere_Tic_Tac_Toe.h"
@@ -29,7 +31,7 @@ void play_Infinity() {
 
 void play_memory_tic_tac_toe() {
     auto ui = std::make_shared<Memory_Tic_Tac_ToeConsoleUI>();
-    auto board = std::make_shared<Memory_Tix_Tac_ToeBoard>();
+    auto board = std::make_shared<Memory_Tic_Tac_ToeBoard>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
@@ -37,7 +39,15 @@ void play_memory_tic_tac_toe() {
 
 void play_misere_tic_tac_toe() {
     auto ui = std::make_shared<Misere_Tic_Tac_ToeConsoleUI>();
-    auto board = std::make_shared<Misere_Tic_Tac_Toe>();
+    auto board = std::make_shared<Misere_Tic_Tac_ToeBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_diamond_tic_tac_toe() {
+    auto ui = std::make_shared<Diamond_Tic_Tac_ToeConsoleUI>();
+    auto board = std::make_shared<Diamond_Tic_Tac_ToeBoard>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
@@ -80,6 +90,7 @@ int main() {
                 << "5. SUS Game (3x3)\n"
                 << "6. Pyramid Infinity (3x5)\n"
                 << "7. 4 x 4 Tic-Tac-Toe (4x4)\n"
+                << "8. Diamond Tic-Tac-Toe (7x7)\n"
                 << "Choose a game: ";
 
         int choice;
@@ -112,6 +123,9 @@ int main() {
                 break;
             case 7:
                 Play_4x4();
+                break;
+            case 8:
+                play_diamond_tic_tac_toe();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
