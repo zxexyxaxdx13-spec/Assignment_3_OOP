@@ -56,7 +56,7 @@ bool Misere_Tic_Tac_ToeBoard::is_lose(const bgf::Player<char> &player) const {
 }
 
 bool Misere_Tic_Tac_ToeBoard::is_draw(const bgf::Player<char> &player) const {
-    return n_moves == 9 && !is_win(player);
+    return n_moves == 9 && !is_lose(player);
 }
 
 std::unique_ptr<bgf::Board<char> > Misere_Tic_Tac_ToeBoard::clone() const {

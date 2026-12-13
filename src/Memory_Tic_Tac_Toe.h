@@ -1,12 +1,12 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-class Memory_Tix_Tac_ToeBoard : public bgf::Board<char> {
+class Memory_Tic_Tac_ToeBoard : public bgf::Board<char> {
 protected:
     static constexpr char BLANK = ' ';
 
 public:
-    Memory_Tix_Tac_ToeBoard();
+    Memory_Tic_Tac_ToeBoard();
 
     bool update_board(const bgf::Move<char> &move) override;
 

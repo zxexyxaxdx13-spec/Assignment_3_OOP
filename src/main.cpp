@@ -28,7 +28,7 @@ void play_Infinity() {
 
 void play_memory_tic_tac_toe() {
     auto ui = std::make_shared<Memory_Tic_Tac_ToeConsoleUI>();
-    auto board = std::make_shared<Memory_Tix_Tac_ToeBoard>();
+    auto board = std::make_shared<Memory_Tic_Tac_ToeBoard>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
