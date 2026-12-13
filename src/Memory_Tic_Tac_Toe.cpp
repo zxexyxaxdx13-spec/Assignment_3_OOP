@@ -1,11 +1,11 @@
 #include "Memory_Tic_Tac_Toe.h"
 
 
-Memory_Tix_Tac_ToeBoard::Memory_Tix_Tac_ToeBoard() : bgf::Board<char>(3, 3, BLANK) {
+Memory_Tic_Tac_ToeBoard::Memory_Tic_Tac_ToeBoard() : bgf::Board<char>(3, 3, BLANK) {
 }
 
 
-bool Memory_Tix_Tac_ToeBoard::update_board(const bgf::Move<char> &move) {
+bool Memory_Tic_Tac_ToeBoard::update_board(const bgf::Move<char> &move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -19,7 +19,7 @@ bool Memory_Tix_Tac_ToeBoard::update_board(const bgf::Move<char> &move) {
     return true;
 }
 
-bool Memory_Tix_Tac_ToeBoard::undo_move(const bgf::Move<char> &move) {
+bool Memory_Tic_Tac_ToeBoard::undo_move(const bgf::Move<char> &move) {
     int x = move.get_x();
     int y = move.get_y();
 
@@ -32,7 +32,7 @@ bool Memory_Tix_Tac_ToeBoard::undo_move(const bgf::Move<char> &move) {
     return true;
 }
 
-bool Memory_Tix_Tac_ToeBoard::is_win(const bgf::Player<char> &player) const {
+bool Memory_Tic_Tac_ToeBoard::is_win(const bgf::Player<char> &player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
@@ -46,15 +46,15 @@ bool Memory_Tix_Tac_ToeBoard::is_win(const bgf::Player<char> &player) const {
            (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool Memory_Tix_Tac_ToeBoard::is_draw(const bgf::Player<char> &player) const {
+bool Memory_Tic_Tac_ToeBoard::is_draw(const bgf::Player<char> &player) const {
     return n_moves == 9 && !is_win(player);
 }
 
-std::unique_ptr<bgf::Board<char> > Memory_Tix_Tac_ToeBoard::clone() const {
-    return std::make_unique<Memory_Tix_Tac_ToeBoard>(*this);
+std::unique_ptr<bgf::Board<char> > Memory_Tic_Tac_ToeBoard::clone() const {
+    return std::make_unique<Memory_Tic_Tac_ToeBoard>(*this);
 }
 
-std::vector<bgf::Move<char> > Memory_Tix_Tac_ToeBoard::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char> > Memory_Tic_Tac_ToeBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char> > moves;
     moves.reserve(9 - n_moves);
 
@@ -68,7 +68,14 @@ std::vector<bgf::Move<char> > Memory_Tix_Tac_ToeBoard::get_valid_moves(char symb
     return moves;
 }
 
-std::vector<std::vector<char> > Memory_Tix_Tac_ToeBoard::get_display_matrix() const {
+std::vector<std::vector<char> > Memory_Tic_Tac_ToeBoard::get_display_matrix() const {
+    bgf::Player<char> px("X", 'X', bgf::PlayerType::HUMAN);
+    bgf::Player<char> po("O", 'O', bgf::PlayerType::HUMAN);
+
+    if (n_moves == 9 || is_win(px) || is_win(po)) {
+        return board;
+    }
+
     auto hidden_board = board;
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
