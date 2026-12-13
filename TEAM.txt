@@ -5,11 +5,11 @@ ZIP_FILE:    A3_S23_S24_Part1_Esraa_20250252_20250483_20250573_20250777.zip
 
 ID1:           20250252
 NAME1:         Zeyad Amr Mohamed
-GAMES:         GitHub Repo Setup, Base Project Structure & Testing
+GAMES:         #1 SUS Board , #2 Four In A Row
 
 ID2:           20250483
 NAME2:         Karim Tamer Samir
-GAMES:         Unified Console Menu (main.cpp), UML & Report
+GAMES:         #9 5x5 Tic-Tac-Toe , #10 Word Tic-Tac-Toe
 
 ID3:           20250573
 NAME3:         Mohamed Adel Mohamed
