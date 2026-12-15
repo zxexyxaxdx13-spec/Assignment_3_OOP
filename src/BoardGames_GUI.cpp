@@ -93,8 +93,8 @@ namespace {
     };
 
     bool HasSmartAI(int idx) {
-        // XO, Infinity, Memory, Misere, SUS, Pyramid, Four-in-a-row
-        return idx == 0 || idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 5 || idx == 10;
+        // XO, Infinity, Memory, Misere, SUS, Four-in-a-row
+        return idx == 0 || idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 10;
     }
 
     bool IsWordGame() { return g_gameIndex == 9; }
@@ -296,7 +296,6 @@ namespace {
             break;
         case 5:
             board = std::make_shared<PyramidBoard>();
-            if (mode == PlayMode::SMART_AI) p2 = std::make_shared<PyramidMinimaxPlayer>(n2, s2);
             break;
         case 6:
             board = std::make_shared<T4Board>();
