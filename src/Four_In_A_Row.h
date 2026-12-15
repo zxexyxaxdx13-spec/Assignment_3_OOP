@@ -24,6 +24,16 @@ private :
      vector<bgf::Move<char>> get_valid_moves( char symbol ) const override ;
 };
 
+class FourInARowMinimaxPlayer : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int minimax(FourInARowBoard& sim_board, int depth, bool is_maximizing, int alpha, int beta) const;
+
+public:
+    FourInARowMinimaxPlayer(string name, char symbol);
+    optional<bgf::Move<char>> choose_move() override;
+};
+
 class FourInARowConsoleUI : public bgf:: ConsoleUI<char> {
     public :
     FourInARowConsoleUI ();

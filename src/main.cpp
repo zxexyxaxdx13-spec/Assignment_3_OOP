@@ -13,6 +13,7 @@
 #include "Tic_tac_toe_4x4.h"
 #include"5x5_Tic-Tac-Toe.h"
 #include"Word_Tic_Tac_Toe.h"
+#include "Four_In_A_Row.h"
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -94,6 +95,14 @@ game.run();
 
 
 }
+
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -110,6 +119,7 @@ int main() {
                 << "8. Diamond Tic-Tac-Toe (7x7)\n"
                 << "9. 5 x 5 Tic-Tac-Toe (5x5)\n"
                 << "10. Word_Tic_Tac_Toe\n"
+                << "11. Four-in-a-row (6x7)\n"
                 << "Choose a game: ";
 
         int choice;
@@ -151,6 +161,9 @@ int main() {
                 break;
             case 10:
                play_word_Tic_Tac_Toe();
+               break;
+            case 11:
+               play_four_in_a_row();
                break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
