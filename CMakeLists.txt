@@ -25,5 +25,7 @@ add_executable(Assignment_3_project src/main.cpp
         src/Word_Tic_Tac_Toe.h
         src/Four_In_A_Row.cpp
         src/Four_In_A_Row.h
-        )
+        src/Numerical_Tic_Tac_Toe.cpp
+        src/Numerical_Tic_Tac_Toe.h
+)
         
