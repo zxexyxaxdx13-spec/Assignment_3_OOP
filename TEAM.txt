@@ -38,7 +38,7 @@ Team Leader   : Kareem Tamer Samir (20250483)
 
 --------------------------------------------------------------------------------
 
-GitHub Repository : [INSERT_GITHUB_REPO_URL_HERE]
+GitHub Repository : https://github.com/zxexyxaxdx13-spec/Assignment_3_OOP
 
 YouTube Demo Video: [INSERT_YOUTUBE_VIDEO_URL_HERE]
 
