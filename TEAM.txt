@@ -98,6 +98,6 @@ YouTube Demo Video: [INSERT_YOUTUBE_VIDEO_URL_HERE]
 
 * Game 9 : Numerical Tic-Tac-Toe (Group Implementation)
 
-* Game 10: Obstacles Tic-Tac-Toe (Group Implementation)
+* Game 10: Infinity  Tic-Tac-Toe (Group Implementation)
 
-* Game 11: Infinity / Memory Tic-Tac-Toe (Group Implementation)
+* Game 11: Memory Tic-Tac-Toe (Group Implementation)
