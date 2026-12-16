@@ -93,8 +93,8 @@ namespace {
     };
 
     bool HasSmartAI(int idx) {
-        // XO, Infinity, Memory, Misere, SUS, Four-in-a-row
-        return idx == 0 || idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 10;
+        // XO, Infinity, Memory, Misere, SUS, 5x5, Word, Four-in-a-row
+        return idx == 0 || idx == 1 || idx == 2 || idx == 3 || idx == 4 || idx == 8 || idx == 9 || idx == 10;
     }
 
     bool IsWordGame() { return g_gameIndex == 9; }
@@ -305,10 +305,12 @@ namespace {
             break;
         case 8:
             board = std::make_shared<FivebyFiveBoard>();
+            if (mode == PlayMode::SMART_AI) p2 = std::make_shared<FivebyFiveSmartPlayer>(n2, s2);
             break;
         case 9:
             s1 = '1'; s2 = '2';
             board = std::make_shared<WordBoard>();
+            if (mode == PlayMode::SMART_AI) p2 = std::make_shared<WordSmartPlayer>(n2, s2);
             break;
         case 10:
             board = std::make_shared<FourInARowBoard>();
