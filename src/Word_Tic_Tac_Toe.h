@@ -23,7 +23,15 @@ public:
     bool is_win(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+bool would_win(int x, int y, char letter) const;
+
 };
+class WordSmartPlayer : public bgf::Player<char> {
+public:
+    WordSmartPlayer(const std::string& name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
 
 class WordUI : public bgf::ConsoleUI<char> {
 public:

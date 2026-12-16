@@ -127,16 +127,23 @@ array<shared_ptr<Player<char>>, 2> FivebyFiveUI::setup_players() {
     string name2 = prompt_player_name("Player 2 (O)");
     PlayerType type2 = prompt_player_type("Player 2 (O)");
 
-    // Create Player 1 ('X') as either Human or Random Computer
-    shared_ptr<Player<char>> p1 = (type1 == PlayerType::HUMAN)
-        ? make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN)
-        : make_shared<RandomPlayer<char>>(name1, 'X');
+   // Create Player 1 ('X') as Human, Random Computer, or Smart AI
+shared_ptr<Player<char>> p1;
+if (type1 == PlayerType::HUMAN)
+    p1 = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
+else if (type1 == PlayerType::RANDOM)
+    p1 = make_shared<RandomPlayer<char>>(name1, 'X');
+else
+    p1 = make_shared<FivebyFiveSmartPlayer>(name1, 'X');
 
-    // Create Player 2 ('O') as either Human or Random Computer
-    shared_ptr<Player<char>> p2 = (type2 == PlayerType::HUMAN)
-        ? make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN)
-        : make_shared<RandomPlayer<char>>(name2, 'O');
-
+// Create Player 2 ('O') as Human, Random Computer, or Smart AI
+shared_ptr<Player<char>> p2;
+if (type2 == PlayerType::HUMAN)
+    p2 = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
+else if (type2 == PlayerType::RANDOM)
+    p2 = make_shared<RandomPlayer<char>>(name2, 'O');
+else
+    p2 = make_shared<FivebyFiveSmartPlayer>(name2, 'O');
     return {p1, p2};
 }
 
@@ -154,4 +161,51 @@ optional<Move<char>> FivebyFiveUI::get_human_move(const Player<char>& player) {
     }
 
     return Move<char>(x, y, player.get_symbol());
+}
+// Evaluate how many new 3-in-a-row sequences 'sym' gains by playing at (x, y)
+int FivebyFiveBoard::evaluate_cell(int x, int y, char sym) const {
+    if (!in_bounds(x, y) || board[x][y] != ' ') return -1;
+
+    int before = cnt_three_in_a_row(sym);
+    FivebyFiveBoard temp = *this;
+    temp.board[x][y] = sym;
+    int after = temp.cnt_three_in_a_row(sym);
+
+    return after - before;
+}
+FivebyFiveSmartPlayer::FivebyFiveSmartPlayer(const string& name, char symbol)
+    : Player<char>(name, symbol, PlayerType::AI) {}
+
+optional<Move<char>> FivebyFiveSmartPlayer::choose_move() {
+    const Board<char>* board = this->get_board_ptr();
+    if (!board) return nullopt;
+
+    const auto* fb = dynamic_cast<const FivebyFiveBoard*>(board);
+    auto moves = board->get_valid_moves(symbol);
+    if (moves.empty()) return nullopt;
+
+    char opp = (symbol == 'X') ? 'O' : 'X';
+    Move<char> best_move = moves[0];
+    int best_score = -1000;
+
+    for (const auto& m : moves) {
+        int r = m.get_x();
+        int c = m.get_y();
+        int score = 0;
+
+        if (fb) {
+            int my_gain = fb->evaluate_cell(r, c, symbol);
+            int opp_gain = fb->evaluate_cell(r, c, opp);
+            score = (my_gain * 10) + (opp_gain * 8);
+        }
+
+        if (r >= 1 && r <= 3 && c >= 1 && c <= 3) score += 2;
+        if (r == 2 && c == 2) score += 2;
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = m;
+        }
+    }
+    return best_move;
 }
