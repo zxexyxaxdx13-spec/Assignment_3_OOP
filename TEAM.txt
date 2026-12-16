@@ -1,24 +1,107 @@
+================================================================================
 
-SECTION:       S23-24
+                        CS213 - Object-Oriented Programming
 
-ZIP_FILE:    A3_S23_S24_Part1_Esraa_20250252_20250483_20250573_20250777.zip
+                      Assignment 3: Board Game Framework (bgf)
 
-ID1:           20250252
-NAME1:         Zeyad Amr Mohamed
-GAMES:         #1 SUS Board , #2 Four In A Row
+================================================================================
 
-ID2:           20250483
-NAME2:         Karim Tamer Samir
-GAMES:         #9 5x5 Tic-Tac-Toe , #10 Word Tic-Tac-Toe
 
-ID3:           20250573
-NAME3:         Mohamed Adel Mohamed
-GAMES:         #13 Memory Tic-Tac-Toe
 
-ID4:           20250777
-NAME4:         Youssef Adly Fathy
-GAMES:         #11 Infinity Tic-Tac-Toe
+Course Code   : CS213
 
-GITHUB:        https://github.com/zxexyxaxdx13-spec/Assignment_3_OOP
-VIDEO_DESIGN:  
-VIDEO_GUI:
+Section       : S23 / S24
+
+Team Leader   : Kareem Tamer Samir (20250483)
+
+
+
+--------------------------------------------------------------------------------
+
+1. TEAM MEMBERS
+
+--------------------------------------------------------------------------------
+
+1. Zeyad Amr               | ID: 20250252 | Email: 20250252@stud.fci-cu.edu.eg
+
+2. Kareem Tamer Samir      | ID: 20250483 | Email: 20250483@stud.fci-cu.edu.eg
+
+3. Muhammed Adel Muhammed  | ID: 20250573 | Email: 20250573@stud.fci-cu.edu.eg
+
+4. Youssef Adly Fathy      | ID: 20250777 | Email: 20250777@stud.fci-cu.edu.eg
+
+
+
+--------------------------------------------------------------------------------
+
+2. PROJECT LINKS (UPDATE BEFORE SUBMISSION)
+
+--------------------------------------------------------------------------------
+
+GitHub Repository : [INSERT_GITHUB_REPO_URL_HERE]
+
+YouTube Demo Video: [INSERT_YOUTUBE_VIDEO_URL_HERE]
+
+
+
+--------------------------------------------------------------------------------
+
+3. WORK BREAKDOWN & GAME ASSIGNMENTS
+
+--------------------------------------------------------------------------------
+
+
+
+[A] Individual Games (8 Games - Sorted by Student ID)
+
+--------------------------------------------------------------------------------
+
+* Zeyad Amr (20250252):
+
+  - Game 1: SUS Tic-Tac-Toe (SUS_Tic_Tac_Toe.h/.cpp)
+
+  - Game 2: Four-in-a-Row (Four_in_a_Row.h/.cpp)
+
+  - Repo setup, base project configuration, and testing.
+
+
+
+* Kareem Tamer Samir (20250483) - Team Leader:
+
+  - Game 3: 5x5 Tic-Tac-Toe (5x5_Tic-Tac-Toe.h/.cpp) + Smart AI
+
+  - Game 4: Word Tic-Tac-Toe (Word_Tic_Tac_Toe.h/.cpp) + Smart AI & dic.txt
+
+  - Unified Console Menu (main.cpp), CMake integration, UML Class Diagram, and Technical Report.
+
+
+
+* Muhammed Adel Muhammed (20250573):
+
+  - Game 5: Misere Tic-Tac-Toe (Misere_Tic_Tac_Toe.h/.cpp)
+
+  - Game 6: Diamond Tic-Tac-Toe (Diamond_Tic_Tac_Toe.h/.cpp)
+
+
+
+* Youssef Adly Fathy (20250777):
+
+  - Game 7: 4x4 Moving Tic-Tac-Toe (FourByFour_Tic_Tac_Toe.h/.cpp)
+
+  - Game 8: Pyramid Tic-Tac-Toe (Pyramid_Tic_Tac_Toe.h/.cpp)
+
+
+
+[B] Group Games (3 Games - Collaborative Work)
+
+--------------------------------------------------------------------------------
+
+* Game 9 : Numerical Tic-Tac-Toe (Group Implementation)
+
+* Game 10: Obstacles Tic-Tac-Toe (Group Implementation)
+
+* Game 11: Infinity / Memory Tic-Tac-Toe (Group Implementation)
+
+
+
+================================================================================
