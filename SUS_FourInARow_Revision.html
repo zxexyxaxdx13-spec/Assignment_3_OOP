@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SUS &amp; Four-in-a-Row — Deep Logic &amp; Smart AI Revision</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+    background: #c5cad3;
+  }
+  .page-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #c5cad3;
+    z-index: -1;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #c5cad3;
+    color: #14171f;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .doc {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10mm 12mm;
+    background: #c5cad3;
+  }
+  /* Header Banner */
+  .hero {
+    background: #1a1d24;
+    color: #f1f5f9;
+    border-left: 6px solid #dc2626;
+    border-radius: 7px;
+    padding: 11px 15px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 3px 0;
+    font-size: 18.5px;
+    letter-spacing: 0.3px;
+  }
+  .hero h1 span { color: #ef4444; }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 11px;
+  }
+  .badge-row {
+    margin-top: 6px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #262b36;
+    border: 1px solid #dc2626;
+    color: #fca5a5;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Section Titles */
+  .sec-title {
+    background: #1a1d24;
+    color: #ffffff;
+    border-left: 5px solid #dc2626;
+    padding: 6px 11px;
+    margin: 10px 0 7px 0;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+  .sec-title span { color: #ef4444; }
+
+  /* Two-column grid for boards / comparisons */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* Cards (soft gray, no bright white) */
+  .card {
+    background: #d7dce3;
+    border: 1px solid #a1a8b5;
+    border-top: 3px solid #1a1d24;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .card.red-top {
+    border-top: 3px solid #dc2626;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #b4bac6;
+    padding-bottom: 3px;
+  }
+  .card-head strong {
+    font-size: 12px;
+    color: #111318;
+  }
+  .tag {
+    background: #dc2626;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .tag.dark {
+    background: #1a1d24;
+  }
+
+  /* Code Blocks (subtle dark slate instead of harsh pure black) */
+  pre {
+    margin: 0 0 6px 0;
+    background: #232730;
+    color: #e2e8f0;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    padding: 7px 9px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  .kw { color: #f87171; font-weight: 700; }
+  .ty { color: #fca5a5; }
+  .cm { color: #94a3b8; font-style: italic; }
+
+  ul.explain {
+    margin: 0;
+    padding-left: 15px;
+  }
+  ul.explain li {
+    margin-bottom: 2px;
+  }
+  code {
+    background: #c1c7d2;
+    color: #991b1b;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* Visual Board Cards */
+  .board-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  table.mini-board {
+    border-collapse: collapse;
+    background: #1e222b;
+    border: 2px solid #111318;
+    break-inside: avoid;
+  }
+  table.mini-board td {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #3f4654;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 800;
+    font-size: 11.5px;
+    color: #f8fafc;
+  }
+  table.mini-board td.hit {
+    background: #991b1b;
+    border-color: #ef4444;
+    color: #ffffff;
+  }
+  table.mini-board td.drop {
+    background: #334155;
+    color: #fca5a5;
+  }
+  table.mini-board td.empty {
+    color: #64748b;
+  }
+
+  /* Comparison table */
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    background: #d7dce3;
+  }
+  table.cmp th {
+    background: #1a1d24;
+    color: #ffffff;
+    text-align: left;
+    padding: 5px 7px;
+    border: 1px solid #475569;
+  }
+  table.cmp th.red { background: #b91c1c; }
+  table.cmp td {
+    padding: 5px 7px;
+    border: 1px solid #a1a8b5;
+    vertical-align: top;
+  }
+
+  .svg-box {
+    background: #d7dce3;
+    border: 1px solid #a1a8b5;
+    border-top: 3px solid #dc2626;
+    border-radius: 6px;
+    padding: 7px 9px;
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+  .svg-title {
+    font-weight: 700;
+    font-size: 11.5px;
+    color: #111318;
+    margin-bottom: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="doc">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>CS213 Revision Guide: <span>SUS</span> &amp; <span>Four-in-a-Row</span> + Smart AI</h1>
+    <p>Deep code-chunk walkthrough of Board rules, Inheritance in <code>bgf</code>, and Minimax with Alpha-Beta Pruning.</p>
+    <div class="badge-row">
+      <span class="badge">ID1: 20250252 (Zeyad)</span>
+      <span class="badge">SUS_Game.h / .cpp</span>
+      <span class="badge">Four_In_A_Row.h / .cpp</span>
+      <span class="badge">Minimax + Alpha-Beta</span>
+    </div>
+  </div>
+
+  <!-- 1. ARCHITECTURE GRAPH -->
+  <div class="sec-title">1. How Both Games Plug Into <span>BoardGame_Framework.h</span></div>
+  <div class="svg-box">
+    <div class="svg-title">Inheritance &amp; GameEngine Wiring (Open/Closed Principle)</div>
+    <svg viewBox="0 0 840 165" width="100%" height="150">
+      <defs>
+        <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626"/>
+        </marker>
+        <marker id="arrBlk" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#181b22"/>
+        </marker>
+      </defs>
+
+      <!-- Framework boxes -->
+      <rect x="20" y="12" width="175" height="40" rx="5" fill="#111318" stroke="#dc2626" stroke-width="2"/>
+      <text x="107" y="36" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">bgf::Board&lt;char&gt;</text>
+
+      <rect x="250" y="12" width="180" height="40" rx="5" fill="#111318" stroke="#dc2626" stroke-width="2"/>
+      <text x="340" y="36" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">bgf::Player&lt;char&gt;</text>
+
+      <rect x="485" y="12" width="180" height="40" rx="5" fill="#111318" stroke="#dc2626" stroke-width="2"/>
+      <text x="575" y="36" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">bgf::ConsoleUI&lt;char&gt;</text>
+
+      <rect x="700" y="45" width="125" height="72" rx="6" fill="#991b1b" stroke="#111318" stroke-width="2"/>
+      <text x="762" y="74" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">GameEngine</text>
+      <text x="762" y="92" fill="#fecaca" font-size="10" text-anchor="middle">submit_move()</text>
+      <text x="762" y="106" fill="#fecaca" font-size="10" text-anchor="middle">step_ai() / run()</text>
+
+      <!-- Child boxes -->
+      <rect x="10" y="102" width="195" height="48" rx="5" fill="#f8fafc" stroke="#181b22" stroke-width="2"/>
+      <text x="107" y="122" fill="#111318" font-size="11" font-weight="bold" text-anchor="middle">SUSboard / FourInARowBoard</text>
+      <text x="107" y="138" fill="#b91c1c" font-size="10" text-anchor="middle">update, undo, is_win, clone</text>
+
+      <rect x="240" y="102" width="200" height="48" rx="5" fill="#f8fafc" stroke="#181b22" stroke-width="2"/>
+      <text x="340" y="122" fill="#111318" font-size="11" font-weight="bold" text-anchor="middle">SUSMinimax / FourInARowMinimax</text>
+      <text x="340" y="138" fill="#b91c1c" font-size="10" text-anchor="middle">choose_move() + minimax()</text>
+
+      <rect x="475" y="102" width="200" height="48" rx="5" fill="#f8fafc" stroke="#181b22" stroke-width="2"/>
+      <text x="575" y="122" fill="#111318" font-size="11" font-weight="bold" text-anchor="middle">SUSConsoleUI / FourInARowUI</text>
+      <text x="575" y="138" fill="#b91c1c" font-size="10" text-anchor="middle">setup_players, get_human_move</text>
+
+      <!-- Inheritance Arrows (upward) -->
+      <line x1="107" y1="102" x2="107" y2="55" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+      <line x1="340" y1="102" x2="340" y2="55" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+      <line x1="575" y1="102" x2="575" y2="55" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+      <!-- Engine Wiring Arrows -->
+      <line x1="665" y1="32" x2="700" y2="62" stroke="#181b22" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+      <line x1="430" y1="32" x2="700" y2="78" stroke="#181b22" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+      <line x1="195" y1="44" x2="700" y2="95" stroke="#181b22" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+    </svg>
+  </div>
+
+  <!-- 2. BOARD VISUALS -->
+  <div class="sec-title">2. Visual Mechanics: <span>SUS</span> vs <span>Four-in-a-Row</span></div>
+  <div class="grid-2">
+    <!-- SUS Board Card -->
+    <div class="card red-top">
+      <div class="card-head">
+        <strong>#1 SUS Board (3&times;3 Grid)</strong>
+        <span class="tag">before / after Delta</span>
+      </div>
+      <div class="board-wrap">
+        <table class="mini-board">
+          <tr><td class="hit">S</td><td class="hit">U</td><td class="hit">S</td></tr>
+          <tr><td>U</td><td class="hit">U</td><td class="empty">.</td></tr>
+          <tr><td class="hit">S</td><td class="empty">.</td><td>S</td></tr>
+        </table>
+        <div>
+          <p style="margin:0 0 5px 0;"><strong>Why <code>after - before</code> works:</strong></p>
+          <ul class="explain">
+            <li>Placing <code>S</code> at <code>(0,2)</code> completes <strong>Row 0</strong> (<code>S-U-S</code>) AND <strong>Anti-Diagonal</strong> (<code>S-U-S</code>) in one move!</li>
+            <li><code>before = 0</code>, <code>after = 2</code> &rarr; <code>score_s += 2</code>.</li>
+            <li>Game only ends at <code>n_moves == 9</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Four in a Row Board Card -->
+    <div class="card red-top">
+      <div class="card-head">
+        <strong>#2 Four-in-a-Row (6&times;7 Gravity)</strong>
+        <span class="tag">dr / dc Vectors</span>
+      </div>
+      <div class="board-wrap">
+        <table class="mini-board">
+          <tr><td class="empty">.</td><td class="empty">.</td><td class="drop">&darr;</td><td class="empty">.</td><td class="empty">.</td></tr>
+          <tr><td class="empty">.</td><td class="empty">.</td><td class="drop">&darr;</td><td class="empty">.</td><td class="empty">.</td></tr>
+          <tr><td class="empty">.</td><td class="empty">.</td><td class="hit">X</td><td class="empty">.</td><td class="empty">.</td></tr>
+          <tr><td class="empty">.</td><td class="hit">X</td><td>O</td><td class="empty">.</td><td class="empty">.</td></tr>
+          <tr><td class="hit">X</td><td>O</td><td>O</td><td class="hit">X</td><td class="empty">.</td></tr>
+        </table>
+        <div>
+          <p style="margin:0 0 5px 0;"><strong>4 Directions from <code>(r, c)</code>:</strong></p>
+          <ul class="explain">
+            <li><code>update_board()</code> scans <code>r = 5 &rarr; 0</code> and drops into first <code>BLANK</code>.</li>
+            <li><code>undo_move()</code> scans <code>r = 0 &rarr; 5</code> and clears top piece.</li>
+            <li><code>dr/dc</code>: Right <code>(0,1)</code>, Down <code>(1,0)</code>, Diag&searr; <code>(1,1)</code>, Diag&swarr; <code>(1,-1)</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SUS BOARD CODE CHUNKS -->
+  <div class="sec-title">3. <span>SUS_Game.h</span> &amp; <span>SUS_Game.cpp</span> — Code Chunks</div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk S1 — SUSboard Class &amp; State (<code>SUS_Game.h</code>)</strong><span class="tag dark">Header</span></div>
+<pre><span class="kw">class</span> <span class="ty">SUSboard</span> : <span class="kw">public</span> bgf::Board&lt;<span class="kw">char</span>&gt; {
+<span class="kw">private</span>:
+    <span class="kw">static constexpr char</span> BLANK = <span class="cm">' '</span>;
+    <span class="kw">int</span> score_s = 0;
+    <span class="kw">int</span> score_u = 0;
+    <span class="kw">int</span> count_total_sus() <span class="kw">const</span>;
+<span class="kw">public</span>:
+    SUSboard();
+    <span class="kw">bool</span> update_board(<span class="kw">const</span> bgf::Move&lt;<span class="kw">char</span>&gt;&amp; move) <span class="kw">override</span>;
+    <span class="kw">bool</span> undo_move(<span class="kw">const</span> bgf::Move&lt;<span class="kw">char</span>&gt;&amp; move) <span class="kw">override</span>;
+    <span class="kw">bool</span> is_win(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const override</span>;
+    <span class="kw">bool</span> is_lose(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const override</span>;
+    <span class="kw">bool</span> is_draw(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const override</span>;
+    std::unique_ptr&lt;bgf::Board&lt;<span class="kw">char</span>&gt;&gt; clone() <span class="kw">const override</span>;
+    std::vector&lt;bgf::Move&lt;<span class="kw">char</span>&gt;&gt; get_valid_moves(<span class="kw">char</span> symbol) <span class="kw">const override</span>;
+};</pre>
+    <ul class="explain">
+      <li><code>score_s</code> and <code>score_u</code> live inside the board so <code>clone()</code> copies both scores automatically for AI simulation.</li>
+      <li><code>is_lose()</code> is required because move 9 is always played by <code>'S'</code>; if <code>'U'</code> has more points, <code>GameEngine</code> checks <code>is_lose(S)</code> to declare <code>'U'</code> the winner.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk S2 — Counting "S-U-S" Lines (<code>SUS_Game.cpp</code>)</strong><span class="tag dark">Scoring</span></div>
+<pre><span class="kw">int</span> SUSboard::count_total_sus() <span class="kw">const</span> {
+    <span class="kw">int</span> count = 0;
+    <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 3; ++i) {
+        <span class="kw">if</span> (board[i][0] == <span class="cm">'S'</span> &amp;&amp; board[i][1] == <span class="cm">'U'</span> &amp;&amp; board[i][2] == <span class="cm">'S'</span>) ++count;
+        <span class="kw">if</span> (board[0][i] == <span class="cm">'S'</span> &amp;&amp; board[1][i] == <span class="cm">'U'</span> &amp;&amp; board[2][i] == <span class="cm">'S'</span>) ++count;
+    }
+    <span class="kw">if</span> (board[0][0] == <span class="cm">'S'</span> &amp;&amp; board[1][1] == <span class="cm">'U'</span> &amp;&amp; board[2][2] == <span class="cm">'S'</span>) ++count;
+    <span class="kw">if</span> (board[0][2] == <span class="cm">'S'</span> &amp;&amp; board[1][1] == <span class="cm">'U'</span> &amp;&amp; board[2][0] == <span class="cm">'S'</span>) ++count;
+    <span class="kw">return</span> count;
+}</pre>
+    <ul class="explain">
+      <li>Scans all 8 possible 3-cell lines (3 rows, 3 columns, 2 diagonals). Since <code>S-U-S</code> is a palindrome, direction doesn't matter.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk S3 — <code>update_board()</code> &amp; <code>undo_move()</code> (<code>SUS_Game.cpp</code>)</strong><span class="tag dark">State</span></div>
+<pre><span class="kw">bool</span> SUSboard::update_board(<span class="kw">const</span> bgf::Move&lt;<span class="kw">char</span>&gt;&amp; move) {
+    <span class="kw">int</span> x = move.get_x(), y = move.get_y();
+    <span class="kw">char</span> sym = move.get_symbol();
+    <span class="kw">if</span> (!in_bounds(x, y) || board[x][y] != BLANK) <span class="kw">return false</span>;
+
+    <span class="kw">int</span> before = count_total_sus();
+    board[x][y] = sym;
+    ++n_moves;
+    <span class="kw">int</span> after = count_total_sus();
+
+    <span class="kw">int</span> points = after - before;
+    <span class="kw">if</span> (sym == <span class="cm">'S'</span>) score_s += points;
+    <span class="kw">else if</span> (sym == <span class="cm">'U'</span>) score_u += points;
+    <span class="kw">return true</span>;
+}</pre>
+    <ul class="explain">
+      <li><strong>Before/After Delta:</strong> Subtracting <code>before</code> from <code>after</code> gives the exact points created by this single move (0, 1, or 2).</li>
+      <li><code>undo_move()</code> does the exact inverse: clears the cell, decrements <code>n_moves</code>, and subtracts <code>(before - after)</code> from that player's score.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk S4 — Win / Lose / Draw Rules (<code>SUS_Game.cpp</code>)</strong><span class="tag dark">Endgame</span></div>
+<pre><span class="kw">bool</span> SUSboard::is_win(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const</span> {
+    <span class="kw">if</span> (n_moves &lt; 9) <span class="kw">return false</span>;
+    <span class="kw">return</span> (player.get_symbol() == <span class="cm">'S'</span>) ? (score_s &gt; score_u) : (score_u &gt; score_s);
+}
+<span class="kw">bool</span> SUSboard::is_lose(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const</span> {
+    <span class="kw">if</span> (n_moves &lt; 9) <span class="kw">return false</span>;
+    <span class="kw">return</span> (player.get_symbol() == <span class="cm">'S'</span>) ? (score_u &gt; score_s) : (score_s &gt; score_u);
+}
+<span class="kw">bool</span> SUSboard::is_draw(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const</span> {
+    <span class="kw">return</span> n_moves == 9 &amp;&amp; score_s == score_u;
+}</pre>
+    <ul class="explain">
+      <li>Early guard <code>if (n_moves &lt; 9) return false;</code> ensures the game never stops before all 9 cells are filled.</li>
+    </ul>
+  </div>
+
+  <!-- 4. FOUR IN A ROW CODE CHUNKS -->
+  <div class="sec-title">4. <span>Four_In_A_Row.h</span> &amp; <span>Four_In_A_Row.cpp</span> — Code Chunks</div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk F1 — Gravity <code>update_board()</code> &amp; <code>undo_move()</code></strong><span class="tag dark">6&times;7 Grid</span></div>
+<pre><span class="kw">bool</span> FourInARowBoard::update_board(<span class="kw">const</span> bgf::Move&lt;<span class="kw">char</span>&gt;&amp; move) {
+    <span class="kw">int</span> col = move.get_y();
+    <span class="kw">if</span> (col &lt; 0 || col &gt;= columns) <span class="kw">return false</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> r = rows - 1; r &gt;= 0; --r) {
+        <span class="kw">if</span> (board[r][col] == BLANK) {
+            board[r][col] = move.get_symbol();
+            n_moves++;
+            <span class="kw">return true</span>;
+        }
+    }
+    <span class="kw">return false</span>;
+}</pre>
+    <ul class="explain">
+      <li>Only column <code>col = move.get_y()</code> matters—row <code>x</code> is ignored because pieces fall to the lowest free row (<code>r = 5</code> up to <code>0</code>).</li>
+      <li><code>undo_move()</code> scans top-to-bottom (<code>r = 0</code> to <code>5</code>) to remove the highest placed piece in that column.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Chunk F2 — 4-Direction Win Check &amp; Column Moves</strong><span class="tag dark">Win &amp; Moves</span></div>
+<pre><span class="kw">bool</span> FourInARowBoard::is_win(<span class="kw">const</span> bgf::Player&lt;<span class="kw">char</span>&gt;&amp; player) <span class="kw">const</span> {
+    <span class="kw">char</span> s = player.get_symbol();
+    <span class="kw">int</span> dr[4] = { 0, 1, 1, 1 }, dc[4] = { 1, 0, 1, -1 };
+    <span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; rows; ++r)
+        <span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; columns; ++c) {
+            <span class="kw">if</span> (board[r][c] != s) <span class="kw">continue</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> d = 0; d &lt; 4; ++d) {
+                <span class="kw">int</span> r3 = r + 3 * dr[d], c3 = c + 3 * dc[d];
+                <span class="kw">if</span> (in_bounds(r3, c3) &amp;&amp; board[r+dr[d]][c+dc[d]] == s &amp;&amp;
+                    board[r+2*dr[d]][c+2*dc[d]] == s &amp;&amp; board[r3][c3] == s)
+                    <span class="kw">return true</span>;
+            }
+        }
+    <span class="kw">return false</span>;
+}</pre>
+    <ul class="explain">
+      <li>Checks <code>in_bounds(r3, c3)</code> first so array indexing never goes out of bounds.</li>
+      <li><code>get_valid_moves()</code> only checks <code>board[0][c] == BLANK</code>—giving at most <strong>7 moves</strong> per turn instead of 42!</li>
+    </ul>
+  </div>
+
+  <!-- 5. SMART AI VISUALS & CHUNKS -->
+  <div class="sec-title">5. Smart AI Deep Dive: <span>Minimax</span> + <span>Alpha-Beta Pruning</span></div>
+
+  <div class="svg-box">
+    <div class="svg-title">Shared AI Execution Flow &amp; Alpha-Beta Game Tree</div>
+    <svg viewBox="0 0 840 205" width="100%" height="190">
+      <defs>
+        <marker id="aRed" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/>
+        </marker>
+        <marker id="aBlk" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#181b22"/>
+        </marker>
+      </defs>
+
+      <!-- Left: Choose Move Pipeline -->
+      <rect x="10" y="12" width="160" height="32" rx="4" fill="#111318" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="90" y="32" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">1. board-&gt;clone()</text>
+      <line x1="90" y1="44" x2="90" y2="58" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed)"/>
+
+      <rect x="10" y="60" width="160" height="32" rx="4" fill="#1f242d" stroke="#111318" stroke-width="1.5"/>
+      <text x="90" y="80" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">2. Loop get_valid_moves()</text>
+      <line x1="90" y1="92" x2="90" y2="106" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed)"/>
+
+      <rect x="10" y="108" width="160" height="40" rx="4" fill="#f8fafc" stroke="#181b22" stroke-width="1.5"/>
+      <text x="90" y="125" fill="#111318" font-size="10" font-weight="bold" text-anchor="middle">3. update_board(m)</text>
+      <text x="90" y="140" fill="#b91c1c" font-size="10" font-weight="bold" text-anchor="middle">&rarr; minimax() &rarr; undo_move()</text>
+      <line x1="90" y1="148" x2="90" y2="162" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed)"/>
+
+      <rect x="10" y="164" width="160" height="32" rx="4" fill="#991b1b" stroke="#111318" stroke-width="1.5"/>
+      <text x="90" y="184" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">4. Return best_move</text>
+
+      <!-- Divider -->
+      <line x1="195" y1="10" x2="195" y2="195" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- Right: Minimax Alpha-Beta Tree -->
+      <rect x="445" y="10" width="140" height="32" rx="15" fill="#111318" stroke="#dc2626" stroke-width="2"/>
+      <text x="515" y="30" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">MAX (AI)  &alpha; = +2</text>
+
+      <!-- Edges from MAX to MIN -->
+      <line x1="485" y1="42" x2="335" y2="78" stroke="#181b22" stroke-width="2" marker-end="url(#aBlk)"/>
+      <line x1="545" y1="42" x2="690" y2="78" stroke="#181b22" stroke-width="2" marker-end="url(#aBlk)"/>
+
+      <!-- MIN Nodes -->
+      <rect x="260" y="80" width="150" height="32" rx="15" fill="#334155" stroke="#111318" stroke-width="2"/>
+      <text x="335" y="100" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">MIN (Opp)  &beta; = +2</text>
+
+      <rect x="615" y="80" width="155" height="32" rx="15" fill="#334155" stroke="#dc2626" stroke-width="2"/>
+      <text x="692" y="100" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">MIN (Opp)  &beta; = -1</text>
+
+      <!-- Leaves Left -->
+      <line x1="305" y1="112" x2="255" y2="152" stroke="#181b22" stroke-width="1.8" marker-end="url(#aBlk)"/>
+      <line x1="365" y1="112" x2="415" y2="152" stroke="#181b22" stroke-width="1.8" marker-end="url(#aBlk)"/>
+
+      <rect x="220" y="154" width="70" height="28" rx="4" fill="#f8fafc" stroke="#181b22" stroke-width="1.5"/>
+      <text x="255" y="172" fill="#111318" font-size="11" font-weight="bold" text-anchor="middle">+3</text>
+
+      <rect x="380" y="154" width="70" height="28" rx="4" fill="#f8fafc" stroke="#181b22" stroke-width="1.5"/>
+      <text x="415" y="172" fill="#111318" font-size="11" font-weight="bold" text-anchor="middle">+2</text>
+
+      <!-- Leaves Right (with Prune) -->
+      <line x1="660" y1="112" x2="605" y2="152" stroke="#181b22" stroke-width="1.8" marker-end="url(#aBlk)"/>
+      <line x1="725" y1="112" x2="775" y2="152" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#aRed)"/>
+
+      <rect x="570" y="154" width="70" height="28" rx="4" fill="#f8fafc" stroke="#181b22" stroke-width="1.5"/>
+      <text x="605" y="172" fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle">-1</text>
+
+      <rect x="735" y="154" width="90" height="28" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="780" y="172" fill="#991b1b" font-size="10" font-weight="bold" text-anchor="middle">&#10005; PRUNED</text>
+      <text x="778" y="135" fill="#dc2626" font-size="9.5" font-weight="bold">&beta;(-1) &le; &alpha;(2)</text>
+    </svg>
+  </div>
+
+  <div class="card red-top">
+    <div class="card-head"><strong>Chunk AI-1 — <code>choose_move()</code> (Identical Pattern in Both Games)</strong><span class="tag">Root Search</span></div>
+<pre>optional&lt;bgf::Move&lt;<span class="kw">char</span>&gt;&gt; choose_move() {
+    <span class="kw">const</span> bgf::Board&lt;<span class="kw">char</span>&gt;* board = <span class="kw">this</span>-&gt;get_board_ptr();
+    <span class="kw">if</span> (!board) <span class="kw">return</span> nullopt;
+    unique_ptr&lt;bgf::Board&lt;<span class="kw">char</span>&gt;&gt; cloned = board-&gt;clone();
+    <span class="kw">auto</span>* sim_board = <span class="kw">dynamic_cast</span>&lt;BoardType*&gt;(cloned.get());
+    <span class="kw">if</span> (!sim_board) <span class="kw">return</span> nullopt;
+
+    vector&lt;bgf::Move&lt;<span class="kw">char</span>&gt;&gt; candidates = sim_board-&gt;get_valid_moves(<span class="kw">this</span>-&gt;symbol);
+    <span class="kw">int</span> best_score = -1000;
+    optional&lt;bgf::Move&lt;<span class="kw">char</span>&gt;&gt; best_move = nullopt;
+
+    <span class="kw">for</span> (<span class="kw">const auto</span>&amp; move : candidates) {
+        sim_board-&gt;update_board(move);
+        <span class="kw">int</span> score = minimax(*sim_board, 0, <span class="kw">false</span>, -1000, 1000);
+        sim_board-&gt;undo_move(move);
+        <span class="kw">if</span> (score &gt; best_score) { best_score = score; best_move = move; }
+    }
+    <span class="kw">return</span> best_move;
+}</pre>
+    <ul class="explain">
+      <li><code>board-&gt;clone()</code> creates a private copy so the real board is untouched.</li>
+      <li><code>dynamic_cast</code> gives access to game-specific helpers (like <code>get_score_s()</code> in SUS).</li>
+      <li>Passes <code>false</code> to <code>minimax</code> because after the AI tests a move, it is the <strong>opponent's</strong> turn next.</li>
+    </ul>
+  </div>
+
+  <div class="card red-top">
+    <div class="card-head"><strong>Chunk AI-2 — Recursive <code>minimax()</code> with Alpha-Beta Pruning</strong><span class="tag">Core Search</span></div>
+<pre><span class="kw">if</span> (is_maximizing) {
+    <span class="kw">int</span> best = -1000;
+    <span class="kw">for</span> (<span class="kw">const auto</span>&amp; move : sim_board.get_valid_moves(<span class="kw">this</span>-&gt;symbol)) {
+        sim_board.update_board(move);
+        best = max(best, minimax(sim_board, depth + 1, <span class="kw">false</span>, alpha, beta));
+        sim_board.undo_move(move);
+        alpha = max(alpha, best);
+        <span class="kw">if</span> (beta &lt;= alpha) <span class="kw">break</span>; <span class="cm">// Beta cut-off</span>
+    }
+    <span class="kw">return</span> best;
+} <span class="kw">else</span> {
+    <span class="kw">int</span> best = 1000;
+    <span class="kw">for</span> (<span class="kw">const auto</span>&amp; move : sim_board.get_valid_moves(opponent_symbol())) {
+        sim_board.update_board(move);
+        best = min(best, minimax(sim_board, depth + 1, <span class="kw">true</span>, alpha, beta));
+        sim_board.undo_move(move);
+        beta = min(beta, best);
+        <span class="kw">if</span> (beta &lt;= alpha) <span class="kw">break</span>; <span class="cm">// Alpha cut-off</span>
+    }
+    <span class="kw">return</span> best;
+}</pre>
+    <ul class="explain">
+      <li><strong>MAX turn:</strong> AI maximizes score and raises <code>alpha</code> (best guaranteed floor).</li>
+      <li><strong>MIN turn:</strong> Assumes opponent minimizes AI's score and lowers <code>beta</code> (worst-case ceiling).</li>
+      <li><strong>Cut-off (<code>beta &lt;= alpha</code>):</strong> Skips remaining moves in the loop because the parent will never pick this worse branch.</li>
+    </ul>
+  </div>
+
+  <!-- 6. SIDE BY SIDE BASE CASE DIFFERENCE -->
+  <div class="card">
+    <div class="card-head"><strong>Chunk AI-3 — The Only Difference: Base Case (Stopping Condition)</strong><span class="tag dark">Comparison</span></div>
+    <table class="cmp">
+      <tr>
+        <th>Aspect</th>
+        <th class="red">SUS (<code>SUSMinimaxPlayer</code>)</th>
+        <th>Four-in-a-Row (<code>FourInARowMinimaxPlayer</code>)</th>
+      </tr>
+      <tr>
+        <td><strong>Stop Condition</strong></td>
+        <td><code>if (sim_board.get_n_moves() == 9)</code></td>
+        <td><code>is_win(self)</code>, <code>is_win(opp)</code>, <code>is_draw(self)</code>, or <code>depth == 5</code></td>
+      </tr>
+      <tr>
+        <td><strong>Return Score</strong></td>
+        <td><code>my_score - opp_score</code> (maximizes SUS lead)</td>
+        <td><code>1000 - depth</code> (win), <code>depth - 1000</code> (loss), or <code>0</code></td>
+      </tr>
+      <tr>
+        <td><strong>Why Depth Cap?</strong></td>
+        <td>Not needed — only 9 cells total (instant).</td>
+        <td>42 cells is too deep; cap at <code>depth == 5</code> keeps it fast.</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
