@@ -5,8 +5,10 @@
  
 using namespace std ;
 
+//----------------------------------------------------------------------------------------------------------------------------- constructor: builds a 6x7 blank board
 FourInARowBoard :: FourInARowBoard() : bgf :: Board<char>( 6 , 7 , BLANK ) {}
 
+//----------------------------------------------------------------------------------------------------------------------------- drops a piece to the lowest empty row in the chosen column
 bool FourInARowBoard :: update_board( const bgf :: Move<char>& move ){
      int col = move.get_y() ;
      if ( col < 0 || col >= columns ) return false ;
@@ -19,6 +21,7 @@ bool FourInARowBoard :: update_board( const bgf :: Move<char>& move ){
     return false ;}
 
     
+//----------------------------------------------------------------------------------------------------------------------------- removes the top piece from a column (for AI search)
 bool FourInARowBoard :: undo_move( const bgf :: Move<char>& move ){
      int col = move.get_y() ;
      if ( col < 0 || col >= columns ) return false ;
@@ -30,6 +33,7 @@ bool FourInARowBoard :: undo_move( const bgf :: Move<char>& move ){
      }
     return false ;}
 
+//----------------------------------------------------------------------------------------------------------------------------- checks 4-in-a-row in 4 directions (horizontal, vertical, 2 diagonals) & draw at 42 moves
 bool FourInARowBoard :: is_win(const bgf :: Player<char>& player ) const {
     char s = player.get_symbol () ;
     int dr[4] = { 0 , 1 , 1 , 1 } ;
@@ -48,6 +52,7 @@ bool FourInARowBoard :: is_win(const bgf :: Player<char>& player ) const {
 bool FourInARowBoard :: is_draw(const bgf :: Player<char>& player ) const {
     return n_moves == 42 && !is_win(player) ;}
 
+//----------------------------------------------------------------------------------------------------------------------------- clones the board and lists every non-full column (0..6)
 unique_ptr < bgf :: Board<char>> FourInARowBoard :: clone () const {
     return make_unique<FourInARowBoard> (*this) ;
 }
@@ -58,6 +63,7 @@ vector < bgf :: Move <char>> FourInARowBoard :: get_valid_moves(char symbol ) co
     if ( board[0][c] == BLANK ) moves.emplace_back( 0 , c , symbol ) ;
      return moves ;}
 
+//----------------------------------------------------------------------------------------------------------------------------- console UI: sets up players (Human / Random / Smart AI) and reads column input
      FourInARowConsoleUI::FourInARowConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
 array<shared_ptr<bgf::Player<char>>, 2> FourInARowConsoleUI::setup_players() {
@@ -84,6 +90,7 @@ optional<bgf::Move<char>> FourInARowConsoleUI::get_human_move(const bgf::Player<
     return bgf::Move<char>(0, col, player.get_symbol());
 }
 
+//----------------------------------------------------------------------------------------------------------------------------- Smart AI constructor & opponent symbol helper
 FourInARowMinimaxPlayer::FourInARowMinimaxPlayer(string name, char symbol)
     : bgf::Player<char>(move(name), symbol, bgf::PlayerType::AI) {}
 
@@ -91,6 +98,7 @@ char FourInARowMinimaxPlayer::opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
+//----------------------------------------------------------------------------------------------------------------------------- Smart AI recursive Minimax with Alpha-Beta pruning (depth-limited to 5)
 int FourInARowMinimaxPlayer::minimax(FourInARowBoard& sim_board, int depth, bool is_maximizing, int alpha, int beta) const {
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
@@ -122,6 +130,7 @@ int FourInARowMinimaxPlayer::minimax(FourInARowBoard& sim_board, int depth, bool
     }
 }
 
+//----------------------------------------------------------------------------------------------------------------------------- Smart AI entry point: clones board, tests every valid column, picks best
 optional<bgf::Move<char>> FourInARowMinimaxPlayer::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board) return nullopt;
